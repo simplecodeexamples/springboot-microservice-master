@@ -1,6 +1,0 @@
-D:\Study\springboot-microservice-master\account-service\src\test\java\com\example\banking\account\cache\BranchCacheIT.java
-D:\Study\springboot-microservice-master\account-service\src\test\java\com\example\banking\account\observability\ActuatorEndpointsIT.java
-D:\Study\springboot-microservice-master\account-service\src\test\java\com\example\banking\account\config\CorrelationIdFilterTest.java
-D:\Study\springboot-microservice-master\account-service\src\test\java\com\example\banking\account\fetch\AccountFetchGraphIT.java
-D:\Study\springboot-microservice-master\account-service\src\test\java\com\example\banking\account\docs\OpenApiDocsIT.java
-D:\Study\springboot-microservice-master\account-service\src\test\java\com\example\banking\account\locking\OptimisticLockingIT.java

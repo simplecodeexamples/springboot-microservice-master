@@ -1,3 +1,0 @@
-com\example\banking\gateway\GatewayRoutingIntegrationTest.class
-com\example\banking\gateway\filter\AuthGlobalFilterTest.class
-com\example\banking\gateway\filter\RateLimitingGlobalFilterTest.class

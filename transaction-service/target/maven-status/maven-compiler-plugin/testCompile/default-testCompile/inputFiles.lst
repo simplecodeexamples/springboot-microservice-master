@@ -1,4 +1,0 @@
-D:\Study\springboot-microservice-master\transaction-service\src\test\java\com\example\banking\transaction\kafka\KafkaProducerIdempotenceIT.java
-D:\Study\springboot-microservice-master\transaction-service\src\test\java\com\example\banking\transaction\config\CorrelationIdFilterTest.java
-D:\Study\springboot-microservice-master\transaction-service\src\test\java\com\example\banking\transaction\outbox\OutboxPublisherIT.java
-D:\Study\springboot-microservice-master\transaction-service\src\test\java\com\example\banking\transaction\docs\TransactionServiceDocsAndActuatorTest.java

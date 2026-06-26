@@ -1,6 +1,0 @@
-spring:
-  datasource:
-    url: ${ACCOUNT_DB_URL:jdbc:mysql://localhost:3306/banking}
-    username: ${ACCOUNT_DB_USERNAME:banking_user}
-    password: ${ACCOUNT_DB_PASSWORD:banking_pass}
-    driver-class-name: com.mysql.cj.jdbc.Driver
