@@ -18,13 +18,25 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.UUID;
 
+/**
+ * Applies cross-cutting request behavior such as correlation, authentication, logging, rate limiting, or trust enforcement before business logic runs.
+ */
+
 @Component
 public class CorrelationIdFilter extends OncePerRequestFilter {
     private final String internalGatewaySecret;
 
+    /**
+    * Creates the component with the collaborators or configuration values it needs to do its job.
+    */
+
     public CorrelationIdFilter(@Value("${banking.gateway.internal-secret}") String internalGatewaySecret) {
         this.internalGatewaySecret = internalGatewaySecret;
     }
+
+    /**
+    * Applies the cross-cutting request logic and decides whether processing should continue or stop with an error response.
+    */
 
     @Override
     protected void doFilterInternal(

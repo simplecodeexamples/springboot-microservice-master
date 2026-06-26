@@ -7,8 +7,16 @@ import io.swagger.v3.oas.models.info.License;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Groups framework configuration so infrastructure behavior stays separate from domain logic.
+ */
+
 @Configuration
 public class OpenApiConfig {
+    /**
+    * Handles account service open api as part of the open api config workflow.
+    */
+
     @Bean
     public OpenAPI accountServiceOpenApi() {
         return new OpenAPI().info(new Info()

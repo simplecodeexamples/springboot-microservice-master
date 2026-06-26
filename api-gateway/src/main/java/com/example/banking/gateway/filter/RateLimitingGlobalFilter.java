@@ -15,6 +15,10 @@ import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Applies cross-cutting request behavior such as correlation, authentication, logging, rate limiting, or trust enforcement before business logic runs.
+ */
+
 @Component
 public class RateLimitingGlobalFilter implements GlobalFilter, Ordered {
     private static final String X_FORWARDED_FOR = "X-Forwarded-For";
@@ -30,6 +34,10 @@ public class RateLimitingGlobalFilter implements GlobalFilter, Ordered {
     private final GatewayErrorResponseWriter errorResponseWriter;
     private final ConcurrentHashMap<String, RateWindow> rateWindows = new ConcurrentHashMap<>();
 
+    /**
+    * Creates the component with the collaborators or configuration values it needs to do its job.
+    */
+
     public RateLimitingGlobalFilter(
             @Value("${banking.gateway.rate-limit.enabled:true}") boolean enabled,
             @Value("${banking.gateway.rate-limit.requests-per-window:20}") int requestsPerWindow,
@@ -41,6 +49,10 @@ public class RateLimitingGlobalFilter implements GlobalFilter, Ordered {
         this.windowSeconds = windowSeconds;
         this.errorResponseWriter = errorResponseWriter;
     }
+
+    /**
+    * Applies the cross-cutting request logic and decides whether processing should continue or stop with an error response.
+    */
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -92,6 +104,10 @@ public class RateLimitingGlobalFilter implements GlobalFilter, Ordered {
 
         return "ip:unknown";
     }
+
+    /**
+    * Retrieves order and returns the result in the format expected by the caller.
+    */
 
     @Override
     public int getOrder() {

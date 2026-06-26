@@ -17,6 +17,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 
+/**
+ * Contains the main business workflow for transfer operations and coordinates persistence, messaging, and validation steps.
+ */
+
 @Service
 public class TransferService {
     private static final Logger log = LoggerFactory.getLogger(TransferService.class);
@@ -25,6 +29,10 @@ public class TransferService {
     private final AccountServiceClient accountServiceClient;
     private final OutboxService outboxService;
     private final ObservationRegistry observationRegistry;
+
+    /**
+    * Creates the component with the collaborators or configuration values it needs to do its job.
+    */
 
     public TransferService(
             TransferRepository transferRepository,
@@ -37,6 +45,10 @@ public class TransferService {
         this.outboxService = outboxService;
         this.observationRegistry = observationRegistry;
     }
+
+    /**
+    * Creates transfer by validating inputs and coordinating the required downstream operations.
+    */
 
     @Transactional
     public TransferDto createTransfer(CreateTransferRequest request) {

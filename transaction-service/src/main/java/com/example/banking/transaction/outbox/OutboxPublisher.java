@@ -11,11 +11,19 @@ import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
+/**
+ * Implements part of the outbox pattern for outbox publisher so database updates and event publication stay reliable.
+ */
+
 @Component
 public class OutboxPublisher {
     private final OutboxEventRepository outboxEventRepository;
     private final KafkaTemplate<String, String> kafkaTemplate;
     private final String topic;
+
+    /**
+    * Creates the component with the collaborators or configuration values it needs to do its job.
+    */
 
     public OutboxPublisher(
             OutboxEventRepository outboxEventRepository,
@@ -26,6 +34,10 @@ public class OutboxPublisher {
         this.kafkaTemplate = kafkaTemplate;
         this.topic = topic;
     }
+
+    /**
+    * Publishes the message to the configured broker so downstream consumers can react asynchronously.
+    */
 
     @Scheduled(fixedDelayString = "${banking.outbox.poll-delay-ms:1000}")
     @Transactional

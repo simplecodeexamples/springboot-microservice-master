@@ -16,14 +16,26 @@ import org.springframework.web.server.ResponseStatusException;
 
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
+/**
+ * Exposes REST endpoints for customer operations and translates HTTP calls into service or repository interactions.
+ */
+
 @RestController
 @RequestMapping("/api/v1/customers")
 public class CustomerController {
     private final CustomerRepository customerRepository;
 
+    /**
+    * Creates the component with the collaborators or configuration values it needs to do its job.
+    */
+
     public CustomerController(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
     }
+
+    /**
+    * Creates a new record by validating inputs and coordinating the required downstream operations.
+    */
 
     @PostMapping
     public ResponseEntity<CustomerDto> create(@Valid @RequestBody CreateCustomerRequest request) {
@@ -33,6 +45,10 @@ public class CustomerController {
         Customer saved = customerRepository.save(customer);
         return ResponseEntity.ok(new CustomerDto(saved.getId(), saved.getFullName(), saved.getEmail()));
     }
+
+    /**
+    * Retrieves by id and returns the result in the format expected by the caller.
+    */
 
     @GetMapping("/{id}")
     public ResponseEntity<CustomerDto> getById(@PathVariable Long id) {

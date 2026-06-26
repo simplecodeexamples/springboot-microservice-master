@@ -1,8 +1,16 @@
 package com.example.banking.common;
 
+/**
+ * Evaluates whether internal authentication headers are trustworthy and tells downstream filters whether to accept or reject the request.
+ */
+
 public final class TrustedInternalRequestResolver {
     private TrustedInternalRequestResolver() {
     }
+
+    /**
+    * Resolves the effective value or strategy needed for the current request processing step.
+    */
 
     public static Resolution resolve(
             String expectedInternalSecret,
@@ -50,15 +58,31 @@ public final class TrustedInternalRequestResolver {
         return value != null && !value.isBlank();
     }
 
+/**
+ * Represents immutable resolution data used by this module.
+ */
+
+    /**
+    * Handles resolution as part of the resolution workflow.
+    */
+
     public record Resolution(
             AuthenticatedRequestContext context,
             boolean rejected,
             String rejectionCode,
             String rejectionMessage
     ) {
+        /**
+        * Handles accepted as part of the resolution workflow.
+        */
+
         public static Resolution accepted(AuthenticatedRequestContext context) {
             return new Resolution(context, false, null, null);
         }
+
+        /**
+        * Handles rejected as part of the resolution workflow.
+        */
 
         public static Resolution rejected(String rejectionCode, String rejectionMessage) {
             return new Resolution(AuthenticatedRequestContext.anonymous(), true, rejectionCode, rejectionMessage);

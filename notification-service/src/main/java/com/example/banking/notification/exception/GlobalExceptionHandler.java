@@ -12,8 +12,16 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import java.time.Instant;
 import java.util.List;
 
+/**
+ * Converts exceptions into stable HTTP responses so callers receive predictable error payloads.
+ */
+
 @ControllerAdvice
 public class GlobalExceptionHandler {
+    /**
+    * Handles handle validation as part of the global exception handler workflow.
+    */
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request) {
         List<ApiErrorResponse.FieldViolation> violations = ex.getBindingResult().getFieldErrors().stream()

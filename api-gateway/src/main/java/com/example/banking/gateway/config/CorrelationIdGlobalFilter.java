@@ -11,8 +11,16 @@ import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
+/**
+ * Applies cross-cutting request behavior such as correlation, authentication, logging, rate limiting, or trust enforcement before business logic runs.
+ */
+
 @Component
 public class CorrelationIdGlobalFilter implements GlobalFilter, Ordered {
+    /**
+    * Applies the cross-cutting request logic and decides whether processing should continue or stop with an error response.
+    */
+
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         String correlationId = exchange.getRequest().getHeaders().getFirst(HttpHeadersExt.CORRELATION_ID);
@@ -28,6 +36,10 @@ public class CorrelationIdGlobalFilter implements GlobalFilter, Ordered {
 
         return chain.filter(exchange.mutate().request(request).build());
     }
+
+    /**
+    * Retrieves order and returns the result in the format expected by the caller.
+    */
 
     @Override
     public int getOrder() {

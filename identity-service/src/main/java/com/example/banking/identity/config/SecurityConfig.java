@@ -17,9 +17,17 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+/**
+ * Groups framework configuration so infrastructure behavior stays separate from domain logic.
+ */
+
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
+    /**
+    * Handles security filter chain as part of the security config workflow.
+    */
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter)
             throws Exception {
@@ -37,6 +45,10 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /**
+    * Handles user details service as part of the security config workflow.
+    */
+
     @Bean
     public UserDetailsService userDetailsService(
             PasswordEncoder passwordEncoder,
@@ -50,10 +62,18 @@ public class SecurityConfig {
         return new InMemoryUserDetailsManager(user);
     }
 
+    /**
+    * Handles password encoder as part of the security config workflow.
+    */
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
+    /**
+    * Handles authentication manager as part of the security config workflow.
+    */
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {

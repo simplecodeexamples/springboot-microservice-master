@@ -10,14 +10,26 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * Exposes REST endpoints for notification operations and translates HTTP calls into service or repository interactions.
+ */
+
 @RestController
 @RequestMapping("/api/v1/notifications")
 public class NotificationController {
     private final NotificationService notificationService;
 
+    /**
+    * Creates the component with the collaborators or configuration values it needs to do its job.
+    */
+
     public NotificationController(NotificationService notificationService) {
         this.notificationService = notificationService;
     }
+
+    /**
+    * Handles send as part of the notification controller workflow.
+    */
 
     @PostMapping
     public ResponseEntity<NotificationDto> send(@Valid @RequestBody SendNotificationRequest request) {

@@ -1,0 +1,41 @@
+# Maven / Java build output
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Test reports and JVM dumps
+**/surefire-reports/
+**/failsafe-reports/
+*.dump
+*.dumpstream
+hs_err_pid*
+replay_pid*
+
+# IDE files
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment / local overrides
+.env
+.env.*
+
+# Node / frontend caches if added later
+node_modules/
+
+# Misc build caches
+.gradle/
+out/

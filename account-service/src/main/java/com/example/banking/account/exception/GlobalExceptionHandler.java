@@ -17,8 +17,16 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.Instant;
 import java.util.List;
 
+/**
+ * Converts exceptions into stable HTTP responses so callers receive predictable error payloads.
+ */
+
 @ControllerAdvice
 public class GlobalExceptionHandler {
+    /**
+    * Handles handle account not found as part of the global exception handler workflow.
+    */
+
     @ExceptionHandler(AccountNotFoundException.class)
     public ResponseEntity<ApiErrorResponse> handleAccountNotFound(AccountNotFoundException ex, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(
@@ -31,6 +39,10 @@ public class GlobalExceptionHandler {
                 )
         );
     }
+
+    /**
+    * Handles handle validation as part of the global exception handler workflow.
+    */
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request) {
@@ -49,6 +61,10 @@ public class GlobalExceptionHandler {
         );
     }
 
+    /**
+    * Handles handle response status as part of the global exception handler workflow.
+    */
+
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ApiErrorResponse> handleResponseStatus(ResponseStatusException ex, HttpServletRequest request) {
         HttpStatus status = HttpStatus.valueOf(ex.getStatusCode().value());
@@ -63,6 +79,10 @@ public class GlobalExceptionHandler {
         );
     }
 
+    /**
+    * Handles handle optimistic lock as part of the global exception handler workflow.
+    */
+
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     public ResponseEntity<ApiErrorResponse> handleOptimisticLock(ObjectOptimisticLockingFailureException ex, HttpServletRequest request) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
@@ -75,6 +95,10 @@ public class GlobalExceptionHandler {
                 )
         );
     }
+
+    /**
+    * Handles handle pessimistic lock as part of the global exception handler workflow.
+    */
 
     @ExceptionHandler({PessimisticLockingFailureException.class, CannotAcquireLockException.class})
     public ResponseEntity<ApiErrorResponse> handlePessimisticLock(Exception ex, HttpServletRequest request) {
