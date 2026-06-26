@@ -1,0 +1,4 @@
+com\example\banking\transaction\kafka\KafkaProducerIdempotenceIT.class
+com\example\banking\transaction\docs\TransactionServiceDocsAndActuatorTest.class
+com\example\banking\transaction\outbox\OutboxPublisherIT.class
+com\example\banking\transaction\config\CorrelationIdFilterTest.class

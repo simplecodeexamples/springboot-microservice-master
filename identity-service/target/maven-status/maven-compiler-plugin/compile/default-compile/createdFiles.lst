@@ -1,0 +1,12 @@
+com\example\banking\identity\config\CorrelationIdFilter.class
+com\example\banking\identity\dto\LoginRequest.class
+com\example\banking\identity\IdentityServiceApplication.class
+com\example\banking\identity\jwt\JwtAuthenticationFilter.class
+com\example\banking\identity\controller\AuthController.class
+com\example\banking\identity\config\OpenApiConfig.class
+com\example\banking\identity\dto\MeResponse.class
+com\example\banking\identity\config\SecurityConfig.class
+com\example\banking\identity\dto\LoginResponse.class
+com\example\banking\identity\jwt\JwtService.class
+com\example\banking\identity\jwt\JwtPrincipal.class
+com\example\banking\identity\exception\GlobalExceptionHandler.class

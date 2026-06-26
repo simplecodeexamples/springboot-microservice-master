@@ -1,0 +1,16 @@
+replicaCount: 1
+image:
+  repository: banking/discovery-service
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  port: 8761
+configMapName: 
+secretName: 
+env:
+  SERVER_PORT: "8761"
+secretEnv: {}
+ingress:
+  enabled: false
+  host: banking.local
+

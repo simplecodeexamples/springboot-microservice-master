@@ -1,0 +1,41 @@
+package com.example.banking.common;
+
+import java.util.Arrays;
+import java.util.List;
+
+public record AuthenticatedRequestContext(String username, List<String> roles) {
+    public static final String REQUEST_ATTRIBUTE = AuthenticatedRequestContext.class.getName();
+    private static final String ANONYMOUS_USER = "anonymous";
+
+    public AuthenticatedRequestContext {
+        roles = roles == null ? List.of() : List.copyOf(roles);
+    }
+
+    public static AuthenticatedRequestContext anonymous() {
+        return new AuthenticatedRequestContext(ANONYMOUS_USER, List.of());
+    }
+
+    public static AuthenticatedRequestContext fromHeaders(String usernameHeader, String rolesHeader) {
+        if (usernameHeader == null || usernameHeader.isBlank()) {
+            return anonymous();
+        }
+
+        List<String> parsedRoles = rolesHeader == null || rolesHeader.isBlank()
+                ? List.of()
+                : Arrays.stream(rolesHeader.split(","))
+                .map(String::trim)
+                .filter(role -> !role.isEmpty())
+                .distinct()
+                .toList();
+
+        return new AuthenticatedRequestContext(usernameHeader.trim(), parsedRoles);
+    }
+
+    public boolean isAuthenticated() {
+        return !ANONYMOUS_USER.equals(username);
+    }
+
+    public String rolesAsCsv() {
+        return String.join(",", roles);
+    }
+}

@@ -1,0 +1,18 @@
+replicaCount: 1
+image:
+  repository: banking/api-gateway
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  port: 8080
+configMapName: banking-shared-config
+secretName: banking-secrets
+env:
+  SERVER_PORT: "8080"
+secretEnv:
+  GATEWAY_INTERNAL_SECRET: GATEWAY_INTERNAL_SECRET
+  JWT_SECRET: JWT_SECRET
+ingress:
+  enabled: true
+  host: banking.local
+

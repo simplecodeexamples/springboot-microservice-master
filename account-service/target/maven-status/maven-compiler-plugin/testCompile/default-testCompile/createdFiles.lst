@@ -1,0 +1,6 @@
+com\example\banking\account\cache\BranchCacheIT.class
+com\example\banking\account\config\CorrelationIdFilterTest.class
+com\example\banking\account\fetch\AccountFetchGraphIT.class
+com\example\banking\account\observability\ActuatorEndpointsIT.class
+com\example\banking\account\locking\OptimisticLockingIT.class
+com\example\banking\account\docs\OpenApiDocsIT.class

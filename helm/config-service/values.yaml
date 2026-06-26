@@ -1,0 +1,16 @@
+replicaCount: 1
+image:
+  repository: banking/config-service
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  port: 8888
+configMapName: 
+secretName: 
+env:
+  SERVER_PORT: "8888"
+secretEnv: {}
+ingress:
+  enabled: false
+  host: banking.local
+

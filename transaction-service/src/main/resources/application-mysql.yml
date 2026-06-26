@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: ${TX_DB_URL:jdbc:mysql://localhost:3306/banking}
+    username: ${TX_DB_USERNAME:banking_user}
+    password: ${TX_DB_PASSWORD:banking_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver

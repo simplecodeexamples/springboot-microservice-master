@@ -1,0 +1,21 @@
+replicaCount: 1
+image:
+  repository: banking/account-service
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  port: 8081
+configMapName: banking-shared-config
+secretName: banking-secrets
+env:
+  SERVER_PORT: "8081"
+  SPRING_PROFILES_ACTIVE: "docker"
+  ACCOUNT_DB_URL: "jdbc:mysql://mysql-db:3306/banking"
+secretEnv:
+  GATEWAY_INTERNAL_SECRET: GATEWAY_INTERNAL_SECRET
+  ACCOUNT_DB_USERNAME: MYSQL_USERNAME
+  ACCOUNT_DB_PASSWORD: MYSQL_PASSWORD
+ingress:
+  enabled: false
+  host: banking.local
+

@@ -1,0 +1,4 @@
+com\example\banking\notification\config\CorrelationIdFilterTest.class
+com\example\banking\notification\docs\NotificationServiceDocsAndActuatorTest.class
+com\example\banking\notification\kafka\TransferEventsListenerIT.class
+com\example\banking\notification\rabbit\AlertPublisherTest.class

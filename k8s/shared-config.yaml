@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: banking-shared-config
+  namespace: banking
+data:
+  CONFIG_SERVER_URL: http://config-service:8888
+  EUREKA_DEFAULT_ZONE: http://discovery-service:8761/eureka
+  KAFKA_BOOTSTRAP_SERVERS: kafka-broker:9092
+  RABBITMQ_HOST: rabbitmq-broker
+  RABBITMQ_PORT: "5672"
+  RABBITMQ_USERNAME: guest
+  RABBITMQ_PASSWORD: guest
+  ACCOUNT_SERVICE_URL: http://account-service:8081
+  TRANSFERS_TOPIC: transactions

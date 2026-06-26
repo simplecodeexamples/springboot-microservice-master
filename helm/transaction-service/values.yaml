@@ -1,0 +1,21 @@
+replicaCount: 1
+image:
+  repository: banking/transaction-service
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  port: 8082
+configMapName: banking-shared-config
+secretName: banking-secrets
+env:
+  SERVER_PORT: "8082"
+  SPRING_PROFILES_ACTIVE: "docker"
+  TX_DB_URL: "jdbc:mysql://mysql-db:3306/banking"
+secretEnv:
+  GATEWAY_INTERNAL_SECRET: GATEWAY_INTERNAL_SECRET
+  TX_DB_USERNAME: MYSQL_USERNAME
+  TX_DB_PASSWORD: MYSQL_PASSWORD
+ingress:
+  enabled: false
+  host: banking.local
+
