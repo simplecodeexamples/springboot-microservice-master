@@ -1,12 +1,10 @@
 package com.example.banking.identity.dto;
 
-/**
- * Carries login response data between the API boundary and internal layers without exposing entity classes directly.
- */
+import io.swagger.v3.oas.annotations.media.Schema;
 
+@Schema(description = "JWT token returned after successful login")
 public record LoginResponse(
-        String accessToken,
-        String tokenType
+        @Schema(description = "JWT access token") String accessToken,
+        @Schema(description = "Token type", example = "Bearer") String tokenType
 ) {
 }
-

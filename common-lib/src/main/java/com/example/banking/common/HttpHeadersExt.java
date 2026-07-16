@@ -1,9 +1,5 @@
 package com.example.banking.common;
 
-/**
- * Centralizes custom HTTP header names so every service uses the same propagation and trust contract.
- */
-
 public final class HttpHeadersExt {
     public static final String CORRELATION_ID = "X-Correlation-Id";
     public static final String AUTHENTICATED_USER = "X-Authenticated-User";

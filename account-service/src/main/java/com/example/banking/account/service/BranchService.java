@@ -12,25 +12,13 @@ import org.springframework.web.server.ResponseStatusException;
 
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
-/**
- * Contains the main business workflow for branch operations and coordinates persistence, messaging, and validation steps.
- */
-
 @Service
 public class BranchService {
     private final BranchRepository branchRepository;
 
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
-
     public BranchService(BranchRepository branchRepository) {
         this.branchRepository = branchRepository;
     }
-
-    /**
-    * Creates a new record by validating inputs and coordinating the required downstream operations.
-    */
 
     @Transactional
     @CacheEvict(cacheNames = {"branchById", "branchByCode"}, allEntries = true)
@@ -41,10 +29,6 @@ public class BranchService {
         return toDto(branchRepository.save(branch));
     }
 
-    /**
-    * Retrieves by id and returns the result in the format expected by the caller.
-    */
-
     @Transactional(readOnly = true)
     @Cacheable(cacheNames = "branchById", key = "#id")
     public BranchDto getById(Long id) {
@@ -52,10 +36,6 @@ public class BranchService {
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Branch not found"));
         return toDto(branch);
     }
-
-    /**
-    * Retrieves by code and returns the result in the format expected by the caller.
-    */
 
     @Transactional(readOnly = true)
     @Cacheable(cacheNames = "branchByCode", key = "#code")

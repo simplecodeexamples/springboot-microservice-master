@@ -7,27 +7,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 
-/**
- * Contains the main business workflow for outbox operations and coordinates persistence, messaging, and validation steps.
- */
-
 @Service
 public class OutboxService {
     private final OutboxEventRepository outboxEventRepository;
     private final ObjectMapper objectMapper;
 
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
-
     public OutboxService(OutboxEventRepository outboxEventRepository, ObjectMapper objectMapper) {
         this.outboxEventRepository = outboxEventRepository;
         this.objectMapper = objectMapper;
     }
-
-    /**
-    * Records the event or state change so it can be processed reliably later.
-    */
 
     @Transactional
     public void recordTransferCreated(TransferCreatedEvent event) {

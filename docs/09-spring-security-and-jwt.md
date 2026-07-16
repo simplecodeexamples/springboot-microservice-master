@@ -1,41 +1,62 @@
 # Spring Security and JWT
 
-## Identity service
+## What is this?
 
-Authentication is implemented in `identity-service`.
+Authentication uses **stateless JWT**: `identity-service` validates username/password and issues a token. The **API gateway** validates the token on protected routes and forwards trusted identity headers to downstream services. Domain services only trust identity when the gateway's internal secret matches.
 
-Key files:
-- [SecurityConfig.java](file:///d:/Study/springboot-microservice-master/identity-service/src/main/java/com/example/banking/identity/config/SecurityConfig.java)
-- [JwtService.java](file:///d:/Study/springboot-microservice-master/identity-service/src/main/java/com/example/banking/identity/jwt/JwtService.java)
-- [JwtAuthenticationFilter.java](file:///d:/Study/springboot-microservice-master/identity-service/src/main/java/com/example/banking/identity/jwt/JwtAuthenticationFilter.java)
-- [AuthController.java](file:///d:/Study/springboot-microservice-master/identity-service/src/main/java/com/example/banking/identity/controller/AuthController.java)
-- [AuthGlobalFilter.java](file:///d:/Study/springboot-microservice-master/api-gateway/src/main/java/com/example/banking/gateway/filter/AuthGlobalFilter.java)
-- [RequestLoggingGlobalFilter.java](file:///d:/Study/springboot-microservice-master/api-gateway/src/main/java/com/example/banking/gateway/filter/RequestLoggingGlobalFilter.java)
+## Why it matters in interviews
 
-## Exposed endpoints
+- Explain stateless vs session-based auth.
+- Trace login → JWT → gateway filter → downstream headers.
+- Why downstream services must **reject** spoofed `X-Authenticated-User` headers.
+- Describe CSRF implications for stateless APIs (typically disabled for pure REST).
 
-- `POST /api/v1/auth/login`
-- `GET /api/v1/auth/me`
+## Where in this project
 
-## Security model
+| Piece | File |
+|-------|------|
+| Login / me | [AuthController.java](../identity-service/src/main/java/com/example/banking/identity/controller/AuthController.java) |
+| JWT issue/parse | [JwtService.java](../identity-service/src/main/java/com/example/banking/identity/jwt/JwtService.java) |
+| Security filter chain | [SecurityConfig.java](../identity-service/src/main/java/com/example/banking/identity/config/SecurityConfig.java) |
+| Gateway auth | [AuthGlobalFilter.java](../api-gateway/src/main/java/com/example/banking/gateway/filter/AuthGlobalFilter.java) |
+| Trusted headers | [TrustedInternalRequestResolver.java](../common-lib/src/main/java/com/example/banking/common/TrustedInternalRequestResolver.java) |
 
-- Stateless JWT authentication
-- Spring Security filter chain configuration
-- Public access for auth and Swagger endpoints
-- Protected `/me` endpoint backed by JWT parsing
+## Walkthrough — login to protected call
 
-## Gateway propagation
+1. `POST http://localhost:8084/api/v1/auth/login` with `{"username":"user","password":"password"}` (set `JWT_SECRET` ≥ 32 chars).
+2. Response: `{"accessToken":"eyJ...","tokenType":"Bearer"}`.
+3. Via gateway: `GET http://localhost:8080/api/v1/auth/me` with header `Authorization: Bearer eyJ...`.
+4. Gateway validates JWT, strips client-supplied internal headers, adds:
+   - `X-Authenticated-User`
+   - `X-Authenticated-Roles`
+   - `X-Gateway-Internal-Auth`
+   - `X-Correlation-Id`
+5. Downstream service reads identity via [AuthenticatedRequestContextHolder.java](../common-lib/src/main/java/com/example/banking/common/AuthenticatedRequestContextHolder.java).
 
-- `api-gateway` validates bearer tokens for protected account, transfer, and notification routes before forwarding requests downstream.
-- The gateway removes any user-supplied internal auth headers before forwarding a request.
-- For protected routes, the gateway adds:
-  - `X-Authenticated-User`
-  - `X-Authenticated-Roles`
-  - `X-Gateway-Internal-Auth`
-  - `X-Correlation-Id`
-- Downstream servlet services only trust propagated identity when `X-Gateway-Internal-Auth` matches the shared `GATEWAY_INTERNAL_SECRET`.
-- Requests that try to spoof internal auth headers directly against downstream services are rejected with `403`.
+## Core Path note
 
-## Verification
+On Core Path you can hit services **directly** without JWT (no gateway). Platform Path adds gateway-enforced auth.
 
-- Run `mvn -pl api-gateway -am test` to execute both the gateway filter unit tests and the route-level integration tests that verify forwarded and scrubbed internal auth headers against in-process downstream test backends.
+## Try it yourself
+
+```bash
+# Login (identity-service direct)
+curl -X POST http://localhost:8084/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"user","password":"password"}'
+
+# Use token
+curl http://localhost:8084/api/v1/auth/me \
+  -H "Authorization: Bearer <token>"
+```
+
+## Common mistakes
+
+- JWT secret too short — identity-service rejects startup.
+- Calling account-service directly with fake `X-Authenticated-User` — rejected unless internal secret matches.
+- Storing JWT in logs — treat tokens as secrets.
+
+## Related docs
+
+- [04-spring-boot-rest-api.md](04-spring-boot-rest-api.md)
+- [19-swagger-and-api-docs.md](19-swagger-and-api-docs.md)

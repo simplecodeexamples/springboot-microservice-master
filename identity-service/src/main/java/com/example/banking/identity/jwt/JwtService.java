@@ -10,19 +10,11 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.List;
 
-/**
- * Contains the main business workflow for jwt operations and coordinates persistence, messaging, and validation steps.
- */
-
 @Service
 public class JwtService {
     private final SecretKey secretKey;
     private final String issuer;
     private final long ttlSeconds;
-
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
 
     public JwtService(
             @Value("${banking.jwt.secret}") String secret,
@@ -41,10 +33,6 @@ public class JwtService {
         this.ttlSeconds = ttlSeconds;
     }
 
-    /**
-    * Builds and returns a signed token that encodes the authenticated user identity and roles.
-    */
-
     public String issueToken(String username, List<String> roles) {
         Instant now = Instant.now();
         return Jwts.builder()
@@ -56,10 +44,6 @@ public class JwtService {
                 .signWith(secretKey)
                 .compact();
     }
-
-    /**
-    * Parses the supplied value into the structured domain representation used by the application.
-    */
 
     public JwtPrincipal parse(String token) {
         var claims = Jwts.parser()

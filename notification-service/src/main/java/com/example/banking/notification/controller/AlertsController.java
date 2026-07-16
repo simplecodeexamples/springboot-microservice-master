@@ -5,6 +5,11 @@ import com.example.banking.notification.rabbit.AlertPublisher;
 import com.example.banking.notification.rabbit.AlertStore;
 import com.example.banking.notification.rabbit.PublishAlertRequest;
 import com.example.banking.notification.rabbit.ReceivedAlert;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,42 +21,33 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.Instant;
 import java.util.List;
 
-/**
- * Exposes REST endpoints for alerts operations and translates HTTP calls into service or repository interactions.
- */
-
 @RestController
 @RequestMapping("/api/v1/notifications/alerts")
+@Tag(name = "Alerts", description = "RabbitMQ alert publish and inspect")
 public class AlertsController {
     private final AlertPublisher alertPublisher;
     private final AlertStore alertStore;
-
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
 
     public AlertsController(AlertPublisher alertPublisher, AlertStore alertStore) {
         this.alertPublisher = alertPublisher;
         this.alertStore = alertStore;
     }
 
-    /**
-    * Publishes the message to the configured broker so downstream consumers can react asynchronously.
-    */
-
     @PostMapping
+    @Operation(summary = "Publish alert to RabbitMQ")
+    @ApiResponses({
+            @ApiResponse(responseCode = "202", description = "Alert accepted for delivery"),
+            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content)
+    })
     public ResponseEntity<Void> publish(@Valid @RequestBody PublishAlertRequest request) {
         alertPublisher.publish(new AlertMessage(request.type(), request.message(), Instant.now()));
         return ResponseEntity.accepted().build();
     }
 
-    /**
-    * Lists the available data so callers can inspect the current state.
-    */
-
     @GetMapping
+    @Operation(summary = "List received alerts")
+    @ApiResponse(responseCode = "200", description = "Alerts returned")
     public ResponseEntity<List<ReceivedAlert>> list() {
         return ResponseEntity.ok(alertStore.snapshot());
     }
 }
-

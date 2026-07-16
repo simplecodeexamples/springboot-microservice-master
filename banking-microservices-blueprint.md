@@ -1,5 +1,7 @@
 # Java Backend Interview Prep Microservices – Project Blueprint
 
+> **Start here:** [docs/00-study-guide.md](docs/00-study-guide.md) — tiered learning paths (Core → Platform → Advanced). Phase 1 default entry is the **Core Path** (3 domain services + slim Docker compose).
+
 This markdown file defines a **complete study project** you can generate with Cursor: a Spring Boot–based microservices system running on **local Kubernetes**, backed by **MySQL**, with **API Gateway**, **Kafka & RabbitMQ event‑driven flows**, **15‑Factor practices**, and production‑grade observability, security, and performance.
 
 The domain example used here is a **simple banking system**:
@@ -31,7 +33,19 @@ This repository is now structured as a **single Maven multi-module workspace** (
   - `identity-service` (Spring Security + JWT login/me endpoints)
 - Add a local infra `docker/docker-compose.yml` for MySQL, Kafka, RabbitMQ.
 
-### Phase 1 — “Runnable on localhost” workflow (next)
+### Phase 1 — Core Path (default entry)
+
+**Core Path** — daily practice with minimal infra:
+
+1. `docker compose -f docker/docker-compose.core.yml up -d`
+2. Run with `docker,standalone` profiles:
+   - `account-service` on `:8081`
+   - `transaction-service` on `:8082`
+   - `notification-service` on `:8083`
+
+See [docs/00-study-guide.md](docs/00-study-guide.md).
+
+### Phase 1b — Platform Path (full localhost)
 
 Start services in this order:
 

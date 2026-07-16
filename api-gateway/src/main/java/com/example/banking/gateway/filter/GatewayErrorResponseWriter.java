@@ -9,16 +9,8 @@ import reactor.core.publisher.Mono;
 
 import java.nio.charset.StandardCharsets;
 
-/**
- * Provides gateway error response writer behavior inside the filter package.
- */
-
 @Component
 public class GatewayErrorResponseWriter {
-    /**
-    * Handles write as part of the gateway error response writer workflow.
-    */
-
     public Mono<Void> write(ServerWebExchange exchange, HttpStatus status, String code, String message) {
         exchange.getResponse().setStatusCode(status);
         exchange.getResponse().getHeaders().setContentType(MediaType.APPLICATION_JSON);

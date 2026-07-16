@@ -17,10 +17,6 @@ import reactor.core.publisher.Mono;
 
 import java.util.List;
 
-/**
- * Applies cross-cutting request behavior such as correlation, authentication, logging, rate limiting, or trust enforcement before business logic runs.
- */
-
 @Component
 public class AuthGlobalFilter implements GlobalFilter, Ordered {
     private static final List<String> PUBLIC_PATH_PREFIXES = List.of(
@@ -39,10 +35,6 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
     private final GatewayErrorResponseWriter errorResponseWriter;
     private final String internalGatewaySecret;
 
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
-
     public AuthGlobalFilter(
             GatewayJwtService gatewayJwtService,
             GatewayErrorResponseWriter errorResponseWriter,
@@ -52,10 +44,6 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         this.errorResponseWriter = errorResponseWriter;
         this.internalGatewaySecret = internalGatewaySecret;
     }
-
-    /**
-    * Applies the cross-cutting request logic and decides whether processing should continue or stop with an error response.
-    */
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -108,10 +96,6 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
     private boolean isProtectedPath(String path) {
         return PROTECTED_PATH_PREFIXES.stream().anyMatch(path::startsWith);
     }
-
-    /**
-    * Retrieves order and returns the result in the format expected by the caller.
-    */
 
     @Override
     public int getOrder() {

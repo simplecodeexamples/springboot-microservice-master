@@ -3,28 +3,29 @@ package com.example.banking.transaction.outbox;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.TestPropertySource;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
+import java.util.Properties;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @EmbeddedKafka(partitions = 1, topics = {"transactions"})
 @TestPropertySource(properties = {
-        "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
+        "banking.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
         "banking.kafka.topic.transfers=transactions",
         "banking.outbox.poll-delay-ms=60000"
 })
@@ -59,11 +60,11 @@ class OutboxPublisherIT {
         outboxEventRepository.save(event);
 
         consumer = newConsumer();
-        embeddedKafkaBroker.consumeFromAnEmbeddedTopic(consumer, "transactions");
+        consumer.subscribe(List.of("transactions"));
 
         outboxPublisher.publishBatch();
 
-        ConsumerRecord<String, String> record = KafkaTestUtils.getSingleRecord(consumer, "transactions");
+        ConsumerRecord<String, String> record = pollSingleRecord();
         assertThat(record.key()).isEqualTo("123");
         assertThat(record.value()).isEqualTo("{\"transferId\":123}");
 
@@ -72,9 +73,23 @@ class OutboxPublisherIT {
     }
 
     private Consumer<String, String> newConsumer() {
-        Map<String, Object> props = KafkaTestUtils.consumerProps("outboxPublisherIT", "false", embeddedKafkaBroker);
+        Properties props = new Properties();
+        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, embeddedKafkaBroker.getBrokersAsString());
+        props.put(ConsumerConfig.GROUP_ID_CONFIG, "outboxPublisherIT");
+        props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+        props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
-        return new DefaultKafkaConsumerFactory<>(props, new StringDeserializer(), new StringDeserializer()).createConsumer();
+        props.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, "false");
+        return new KafkaConsumer<>(props);
+    }
+
+    private ConsumerRecord<String, String> pollSingleRecord() {
+        for (int i = 0; i < 50; i++) {
+            ConsumerRecords<String, String> records = consumer.poll(Duration.ofMillis(200));
+            if (!records.isEmpty()) {
+                return records.iterator().next();
+            }
+        }
+        throw new AssertionError("Expected a Kafka record on topic transactions");
     }
 }
-

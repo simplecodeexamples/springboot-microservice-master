@@ -10,17 +10,9 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Contains the main business workflow for notification operations and coordinates persistence, messaging, and validation steps.
- */
-
 @Service
 public class NotificationService {
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
-
-    /**
-    * Handles send as part of the notification service workflow.
-    */
 
     public NotificationDto send(SendNotificationRequest request) {
         String actor = AuthenticatedRequestContextHolder.getOrAnonymous().username();

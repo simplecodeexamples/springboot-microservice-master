@@ -1,14 +1,12 @@
 package com.example.banking.account.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 
-/**
- * Carries create customer request data between the API boundary and internal layers without exposing entity classes directly.
- */
-
+@Schema(description = "Request body for creating a customer")
 public record CreateCustomerRequest(
+        @Schema(description = "Full name", example = "Alex Smith", requiredMode = Schema.RequiredMode.REQUIRED)
         @NotBlank String fullName,
-        String email
+        @Schema(description = "Email address", example = "alex@example.com") String email
 ) {
 }
-

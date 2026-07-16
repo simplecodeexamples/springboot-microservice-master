@@ -1,0 +1,24 @@
+eureka:
+  client:
+    enabled: false
+
+spring:
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+  config:
+    import: ""
+
+banking:
+  gateway:
+    routes:
+      account-uri: http://localhost:8081
+      transaction-uri: http://localhost:8082
+      notification-uri: http://localhost:8083
+      identity-uri: http://localhost:8084

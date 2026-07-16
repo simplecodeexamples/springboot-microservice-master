@@ -17,9 +17,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @TestPropertySource(properties = {
         "eureka.client.enabled=false",
-        "spring.kafka.listener.auto-startup=false",
+        "banking.kafka.consumer.enabled=false",
         "spring.rabbitmq.listener.simple.auto-startup=false",
-        "spring.rabbitmq.listener.direct.auto-startup=false"
+        "spring.rabbitmq.listener.direct.auto-startup=false",
+        "management.health.rabbit.enabled=false",
+        "management.endpoint.health.probes.enabled=false"
 })
 class NotificationServiceDocsAndActuatorTest {
     @Autowired

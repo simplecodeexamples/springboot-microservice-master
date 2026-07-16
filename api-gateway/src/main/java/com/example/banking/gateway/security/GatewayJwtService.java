@@ -9,18 +9,10 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-/**
- * Contains the main business workflow for gateway jwt operations and coordinates persistence, messaging, and validation steps.
- */
-
 @Service
 public class GatewayJwtService {
     private final SecretKey secretKey;
     private final String issuer;
-
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
 
     public GatewayJwtService(
             @Value("${banking.jwt.secret}") String secret,
@@ -33,10 +25,6 @@ public class GatewayJwtService {
         this.secretKey = Keys.hmacShaKeyFor(secretBytes);
         this.issuer = issuer;
     }
-
-    /**
-    * Parses the supplied value into the structured domain representation used by the application.
-    */
 
     public GatewayJwtPrincipal parse(String token) {
         var claims = Jwts.parser()

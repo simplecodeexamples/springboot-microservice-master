@@ -1,5 +1,6 @@
 package com.example.banking.account.docs;
 
+import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -17,19 +18,32 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @TestPropertySource(properties = {
         "eureka.client.enabled=false"
 })
-class OpenApiDocsIT {
+class AccountServiceDocsAndActuatorTest {
     @Autowired
     private MockMvc mockMvc;
 
     @Test
-    void exposesOpenApiDocs() throws Exception {
+    void exposesOpenApiAndActuatorEndpoints() throws Exception {
         mockMvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
-                .andExpect(content().contentTypeCompatibleWith("application/json"))
                 .andExpect(jsonPath("$.info.title").value("Account Service API"))
                 .andExpect(jsonPath("$.paths['/api/v1/accounts/{id}']").exists())
-                .andExpect(jsonPath("$.paths['/api/v1/accounts/details']").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/accounts/{id}/summary']").exists())
                 .andExpect(jsonPath("$.paths['/api/v1/branches']").exists())
-                .andExpect(jsonPath("$.paths['/api/v1/customers/{id}']").exists());
+                .andExpect(jsonPath("$.paths['/api/v1/customers/{id}']").exists())
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth").exists());
+
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+
+        mockMvc.perform(get("/actuator/info"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.app.name").value("account-service"));
+
+        mockMvc.perform(get("/actuator/prometheus"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith("text/plain"))
+                .andExpect(content().string(Matchers.containsString("jvm_memory_used_bytes")));
     }
 }

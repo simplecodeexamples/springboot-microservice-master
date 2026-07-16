@@ -12,25 +12,13 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
-/**
- * Applies cross-cutting request behavior such as correlation, authentication, logging, rate limiting, or trust enforcement before business logic runs.
- */
-
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
 
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
-
     public JwtAuthenticationFilter(JwtService jwtService) {
         this.jwtService = jwtService;
     }
-
-    /**
-    * Applies the cross-cutting request logic and decides whether processing should continue or stop with an error response.
-    */
 
     @Override
     protected void doFilterInternal(

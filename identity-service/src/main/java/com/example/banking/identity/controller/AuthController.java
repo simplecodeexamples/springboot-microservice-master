@@ -4,6 +4,12 @@ import com.example.banking.identity.dto.LoginRequest;
 import com.example.banking.identity.dto.LoginResponse;
 import com.example.banking.identity.dto.MeResponse;
 import com.example.banking.identity.jwt.JwtService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -18,30 +24,26 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/**
- * Exposes REST endpoints for auth operations and translates HTTP calls into service or repository interactions.
- */
-
 @RestController
 @RequestMapping("/api/v1/auth")
+@Tag(name = "Authentication", description = "JWT login and user introspection")
 public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
-
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
 
     public AuthController(AuthenticationManager authenticationManager, JwtService jwtService) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
     }
 
-    /**
-    * Authenticates the supplied credentials and returns a token response when the user is valid.
-    */
-
     @PostMapping("/login")
+    @Operation(summary = "Login", description = "Authenticates credentials and returns a JWT bearer token.")
+    @SecurityRequirements
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Login successful"),
+            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content),
+            @ApiResponse(responseCode = "401", description = "Invalid credentials", content = @Content)
+    })
     public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
         Authentication auth = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.username(), request.password())
@@ -51,14 +53,14 @@ public class AuthController {
         return ResponseEntity.ok(new LoginResponse(token, "Bearer"));
     }
 
-    /**
-    * Returns details about the currently authenticated user based on the active security context.
-    */
-
     @GetMapping("/me")
+    @Operation(summary = "Current user", description = "Returns the authenticated user from the JWT.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "User returned"),
+            @ApiResponse(responseCode = "401", description = "Missing or invalid token", content = @Content)
+    })
     public ResponseEntity<MeResponse> me(Authentication authentication) {
         List<String> roles = authentication.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList();
         return ResponseEntity.ok(new MeResponse(authentication.getName(), roles));
     }
 }
-

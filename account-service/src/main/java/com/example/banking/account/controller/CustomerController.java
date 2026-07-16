@@ -4,6 +4,12 @@ import com.example.banking.account.dto.CreateCustomerRequest;
 import com.example.banking.account.dto.CustomerDto;
 import com.example.banking.account.entity.Customer;
 import com.example.banking.account.repository.CustomerRepository;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,28 +22,22 @@ import org.springframework.web.server.ResponseStatusException;
 
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 
-/**
- * Exposes REST endpoints for customer operations and translates HTTP calls into service or repository interactions.
- */
-
 @RestController
 @RequestMapping("/api/v1/customers")
+@Tag(name = "Customers", description = "Customer registration and lookup")
 public class CustomerController {
     private final CustomerRepository customerRepository;
-
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
 
     public CustomerController(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
     }
 
-    /**
-    * Creates a new record by validating inputs and coordinating the required downstream operations.
-    */
-
     @PostMapping
+    @Operation(summary = "Create customer")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Customer created"),
+            @ApiResponse(responseCode = "400", description = "Validation error", content = @Content)
+    })
     public ResponseEntity<CustomerDto> create(@Valid @RequestBody CreateCustomerRequest request) {
         Customer customer = new Customer();
         customer.setFullName(request.fullName());
@@ -46,12 +46,15 @@ public class CustomerController {
         return ResponseEntity.ok(new CustomerDto(saved.getId(), saved.getFullName(), saved.getEmail()));
     }
 
-    /**
-    * Retrieves by id and returns the result in the format expected by the caller.
-    */
-
     @GetMapping("/{id}")
-    public ResponseEntity<CustomerDto> getById(@PathVariable Long id) {
+    @Operation(summary = "Get customer by id")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Customer found"),
+            @ApiResponse(responseCode = "404", description = "Customer not found", content = @Content)
+    })
+    public ResponseEntity<CustomerDto> getById(
+            @Parameter(description = "Customer id", example = "1") @PathVariable Long id
+    ) {
         Customer customer = customerRepository.findById(id).orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Customer not found"));
         return ResponseEntity.ok(new CustomerDto(customer.getId(), customer.getFullName(), customer.getEmail()));
     }

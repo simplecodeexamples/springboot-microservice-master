@@ -1,17 +1,15 @@
 package com.example.banking.notification.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.time.Instant;
 
-/**
- * Carries notification data between the API boundary and internal layers without exposing entity classes directly.
- */
-
+@Schema(description = "Notification delivery record")
 public record NotificationDto(
-        String id,
-        String to,
-        String channel,
-        String status,
-        Instant createdAt
+        @Schema(description = "Notification id") String id,
+        @Schema(description = "Recipient", example = "user@example.com") String to,
+        @Schema(description = "Delivery channel", example = "EMAIL") String channel,
+        @Schema(description = "Delivery status", example = "SENT") String status,
+        @Schema(description = "Creation timestamp") Instant createdAt
 ) {
 }
-

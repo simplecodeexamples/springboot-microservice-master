@@ -17,10 +17,6 @@ import reactor.core.publisher.Mono;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Applies cross-cutting request behavior such as correlation, authentication, logging, rate limiting, or trust enforcement before business logic runs.
- */
-
 @Component
 public class RequestLoggingGlobalFilter implements GlobalFilter, Ordered {
     private static final Logger log = LoggerFactory.getLogger(RequestLoggingGlobalFilter.class);
@@ -28,17 +24,9 @@ public class RequestLoggingGlobalFilter implements GlobalFilter, Ordered {
 
     private final GatewayJwtService gatewayJwtService;
 
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
-
     public RequestLoggingGlobalFilter(GatewayJwtService gatewayJwtService) {
         this.gatewayJwtService = gatewayJwtService;
     }
-
-    /**
-    * Applies the cross-cutting request logic and decides whether processing should continue or stop with an error response.
-    */
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -102,10 +90,6 @@ public class RequestLoggingGlobalFilter implements GlobalFilter, Ordered {
 
         return "unknown";
     }
-
-    /**
-    * Retrieves order and returns the result in the format expected by the caller.
-    */
 
     @Override
     public int getOrder() {

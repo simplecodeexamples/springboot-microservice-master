@@ -8,17 +8,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
-/**
- * Provides account service client behavior inside the client package.
- */
-
 @Component
 public class AccountServiceClient {
     private final RestClient restClient;
-
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
 
     public AccountServiceClient(
             RestClient.Builder restClientBuilder,
@@ -26,10 +18,6 @@ public class AccountServiceClient {
     ) {
         this.restClient = restClientBuilder.baseUrl(baseUrl).build();
     }
-
-    /**
-    * Checks the expected condition and fails fast when the external dependency does not satisfy the requirement.
-    */
 
     @Retry(name = "accountService")
     @CircuitBreaker(name = "accountService")

@@ -6,20 +6,12 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-/**
- * Supports the RabbitMQ alert flow by modeling or processing alert publisher responsibilities.
- */
-
 @Component
 public class AlertPublisher {
     private final RabbitTemplate rabbitTemplate;
     private final ObjectMapper objectMapper;
     private final String exchange;
     private final String routingKey;
-
-    /**
-    * Creates the component with the collaborators or configuration values it needs to do its job.
-    */
 
     public AlertPublisher(
             RabbitTemplate rabbitTemplate,
@@ -32,10 +24,6 @@ public class AlertPublisher {
         this.exchange = exchange;
         this.routingKey = routingKey;
     }
-
-    /**
-    * Publishes the message to the configured broker so downstream consumers can react asynchronously.
-    */
 
     public void publish(AlertMessage message) {
         rabbitTemplate.convertAndSend(exchange, routingKey, toJson(message));

@@ -1,14 +1,12 @@
 package com.example.banking.identity.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.List;
 
-/**
- * Carries me response data between the API boundary and internal layers without exposing entity classes directly.
- */
-
+@Schema(description = "Authenticated user details from JWT")
 public record MeResponse(
-        String username,
-        List<String> roles
+        @Schema(description = "Username", example = "user") String username,
+        @Schema(description = "Granted roles", example = "[\"ROLE_USER\"]") List<String> roles
 ) {
 }
-
